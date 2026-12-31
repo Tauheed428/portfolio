@@ -2,13 +2,22 @@
 import '@fontsource-variable/source-sans-3';
 import '../styles/global.css';
 
-const { title = 'Tauheed Mazhar | Developer' } = Astro.props;
+const {
+  title = 'Tauheed Mazhar | Developer',
+  description = 'Software Engineering student building web apps, from idea to live deployment.',
+} = Astro.props;
+const image = new URL('/og.jpg', Astro.site);
 ---
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+        <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:type" content="website" />
   </head>
   <body class="bg-white text-ink font-sans">
     <header class="border-b border-line">
