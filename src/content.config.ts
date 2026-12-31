@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
-  schema: z.object({
+    schema: ({ image }) => z.object({
     title: z.string(),
     outcome: z.string(),
     category: z.enum(['Web', 'Mobile', 'AI/Automation']),
@@ -13,6 +13,7 @@ const projects = defineCollection({
     repoUrl: z.url(),
     featured: z.boolean(),
     order: z.number(),
+        cover: image().optional(),
   }),
 });
 
