@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1B1F24;
+  --color-muted: #5B6470;
+  --color-line: #E3E6EA;
+  --color-accent: #0A5C8F;
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+}

@@ -1,16 +1,37 @@
 ---
----
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured);
+const experiments = all.filter((p) => !p.data.featured);
+---
+<BaseLayout>
+  <section class="py-14">
+    <h1 class="max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">
+      I build web apps, from idea to live deployment.
+    </h1>
+    <p class="mt-4 text-lg text-muted">Software Engineering student.</p>
+    <div class="mt-8 flex gap-3">
+      <a href="#projects" class="rounded-md bg-accent px-5 py-2.5 text-white">View projects</a>
+      <a href="#contact" class="rounded-md border border-line px-5 py-2.5">Contact me</a>
+    </div>
+  </section>
+
+ <section id="projects" class="border-t border-line py-12">
+  <h2 class="text-2xl font-bold">Projects</h2>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {featured.map((p) => <ProjectCard project={p} />)}
+  </div>
+
+  <h2 class="mt-12 text-2xl font-bold">Experiments</h2>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {experiments.map((p) => <ProjectCard project={p} />)}
+  </div>
+</section>
+
+  <section id="contact" class="border-t border-line py-12">
+    <h2 class="text-2xl font-bold">Contact</h2>
+  </section>
+</BaseLayout>

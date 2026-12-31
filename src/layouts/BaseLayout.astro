@@ -1,0 +1,27 @@
+---
+import '@fontsource-variable/source-sans-3';
+import '../styles/global.css';
+
+const { title = 'Tauheed Mazhar | Developer' } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-white text-ink font-sans">
+    <header class="border-b border-line">
+      <nav class="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
+        <a href="/" class="font-bold">Tauheed Mazhar</a>
+        <div class="flex gap-5 text-muted">
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-4xl px-5">
+      <slot />
+    </main>
+  </body>
+</html>
