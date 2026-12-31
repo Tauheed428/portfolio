@@ -30,8 +30,13 @@ const experiments = all.filter((p) => !p.data.featured);
     {experiments.map((p) => <ProjectCard project={p} />)}
   </div>
 </section>
-
-  <section id="contact" class="border-t border-line py-12">
-    <h2 class="text-2xl font-bold">Contact</h2>
-  </section>
+<section id="contact" class="border-t border-line py-12">
+  <h2 class="text-2xl font-bold">Contact</h2>
+  <p class="mt-2 text-muted">Have a project or an opportunity? Let's talk.</p>
+  <div class="mt-4 flex flex-wrap gap-5 font-semibold text-accent">
+    <a href="mailto:tauheed.dev79@gmail.com">Email</a>
+    <a href="https://github.com/Tauheed428">GitHub</a>
+    <a href="https://www.linkedin.com/in/tauheed-mazhar-b338ba39a/">LinkedIn</a>
+  </div>
+</section>
 </BaseLayout>
